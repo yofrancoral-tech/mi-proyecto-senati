@@ -1,0 +1,914 @@
+Zapateria aldas v2 · HTML
+Copiar
+
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAPATERIA ALDA'S</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;}
+ 
+/* ===== MODO OSCURO (default) ===== */
+:root{
+  --naranja:#ff7b00;
+  --rojo:#ff3c3c;
+  --verde:#00ffae;
+  --amarillo:#ffd700;
+  --bg:#0a0a0a;
+  --bg2:#1a1a1a;
+  --bg3:#2a2a2a;
+  --texto:#ffffff;
+  --texto2:rgba(255,255,255,.6);
+  --texto3:rgba(255,255,255,.3);
+  --borde:rgba(255,255,255,.08);
+  --borde2:rgba(255,255,255,.15);
+  --card-bg:#2a2a2a;
+  --input-bg:rgba(255,255,255,.07);
+}
+ 
+/* ===== MODO CLARO ===== */
+html[data-tema="claro"]{
+  --bg:#f0f0f0;
+  --bg2:#ffffff;
+  --bg3:#e0e0e0;
+  --texto:#111111;
+  --texto2:rgba(0,0,0,.6);
+  --texto3:rgba(0,0,0,.3);
+  --borde:rgba(0,0,0,.08);
+  --borde2:rgba(0,0,0,.2);
+  --card-bg:#ffffff;
+  --input-bg:rgba(0,0,0,.05);
+}
+ 
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden;transition:background .3s,color .3s;}
+ 
+/* ===== BARRA DE OFERTA ===== */
+#barra-oferta{
+  background:linear-gradient(90deg,var(--naranja),var(--rojo),var(--naranja));
+  background-size:200% auto;
+  animation:slideGrad 3s linear infinite;
+  color:#fff;text-align:center;padding:10px 40px;
+  font-size:13px;font-weight:700;letter-spacing:1px;
+  position:relative;z-index:150;
+}
+#barra-oferta span{margin:0 20px;}
+#cerrar-barra{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:#fff;font-size:16px;cursor:pointer;opacity:.7;
+}
+#cerrar-barra:hover{opacity:1;}
+@keyframes slideGrad{to{background-position:200% center;}}
+ 
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--verde);color:#000;font-weight:700;padding:12px 24px;border-radius:30px;
+  font-size:14px;z-index:9999;transition:transform .4s ease;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+ 
+/* ===== HERO ===== */
+.hero{
+  height:100vh;position:relative;
+  background:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') center/cover no-repeat;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.85) 100%);}
+.hero-content{position:relative;z-index:1;}
+.hero h1{
+  font-family:'Bebas Neue',cursive;font-size:clamp(60px,12vw,110px);
+  letter-spacing:6px;color:#fff;line-height:1;text-shadow:0 0 40px rgba(255,123,0,.5);
+}
+.hero-sub{font-size:14px;letter-spacing:3px;color:rgba(255,255,255,.6);text-transform:uppercase;margin:10px 0 24px;}
+.hero-info{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+.hero-info span{font-size:13px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.15);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-hero{padding:14px 28px;border:none;border-radius:30px;cursor:pointer;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;transition:all .3s ease;}
+.btn-hero.primary{background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;box-shadow:0 5px 20px rgba(255,100,0,.4);}
+.btn-hero.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);}
+.btn-hero:hover{transform:scale(1.07);box-shadow:0 10px 30px rgba(255,100,0,.5);}
+ 
+/* ===== BUSCADOR ===== */
+.buscador-wrap{position:sticky;top:0;z-index:100;background:var(--bg2);backdrop-filter:blur(12px);border-bottom:1px solid var(--borde);transition:background .3s;}
+.buscador-inner{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+#buscador{flex:1;min-width:200px;padding:12px 18px;border-radius:30px;border:1px solid var(--borde2);background:var(--input-bg);color:var(--texto);font-size:14px;font-family:'Montserrat',sans-serif;outline:none;transition:.3s;}
+#buscador:focus{border-color:var(--naranja);}
+#buscador::placeholder{color:var(--texto3);}
+#btn-buscar{padding:12px 22px;border-radius:30px;border:none;background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:.3s;white-space:nowrap;}
+#btn-buscar:hover{transform:scale(1.05);}
+#btn-limpiar{padding:10px 16px;border-radius:30px;border:1px solid var(--borde2);background:transparent;color:var(--texto2);font-size:13px;cursor:pointer;transition:.3s;display:none;}
+#btn-limpiar:hover{background:var(--input-bg);color:var(--texto);}
+ 
+/* BOTÓN TEMA */
+#btn-tema{
+  padding:10px 14px;border-radius:30px;border:1px solid var(--borde2);
+  background:var(--input-bg);color:var(--texto);font-size:16px;cursor:pointer;
+  transition:.3s;white-space:nowrap;
+}
+#btn-tema:hover{border-color:var(--naranja);}
+ 
+/* ===== MENU ===== */
+.menu{display:flex;justify-content:center;gap:10px;padding:18px 20px;background:var(--bg2);flex-wrap:wrap;border-bottom:1px solid var(--borde);transition:background .3s;}
+.menu button{padding:11px 22px;border:1.5px solid var(--borde2);border-radius:30px;cursor:pointer;font-weight:700;font-size:14px;background:transparent;color:var(--texto2);transition:all .3s ease;}
+.menu button:hover,.menu button.activo{background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(255,100,0,.3);transform:scale(1.05);}
+ 
+/* ===== CUPÓN ===== */
+.cupon-wrap{
+  max-width:1200px;margin:0 auto;padding:14px 20px 0;
+  display:none;
+}
+.cupon-inner{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  background:var(--bg2);border:1px dashed var(--borde2);
+  border-radius:12px;padding:12px 16px;
+}
+.cupon-inner span{font-size:13px;color:var(--texto2);flex-shrink:0;}
+#input-cupon{
+  flex:1;min-width:140px;padding:8px 14px;border-radius:20px;
+  border:1px solid var(--borde2);background:var(--input-bg);
+  color:var(--texto);font-size:13px;font-family:'Montserrat',sans-serif;outline:none;
+  text-transform:uppercase;letter-spacing:2px;
+}
+#input-cupon:focus{border-color:var(--naranja);}
+#btn-cupon{
+  padding:8px 18px;border-radius:20px;border:none;
+  background:linear-gradient(45deg,var(--naranja),var(--rojo));
+  color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.3s;
+}
+#btn-cupon:hover{transform:scale(1.05);}
+#cupon-msg{font-size:12px;font-weight:700;margin-left:6px;}
+#cupon-msg.ok{color:var(--verde);}
+#cupon-msg.error{color:var(--rojo);}
+ 
+/* ===== ORDENAR ===== */
+.ordenar-wrap{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+#contador{font-size:13px;color:var(--texto3);}
+#ordenar{padding:8px 14px;border-radius:20px;border:1px solid var(--borde2);background:var(--input-bg);color:var(--texto);font-size:13px;cursor:pointer;font-family:'Montserrat',sans-serif;outline:none;}
+#ordenar option{background:var(--bg3);}
+ 
+/* ===== PRODUCTOS ===== */
+.productos{padding:16px 20px 40px;display:none;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;max-width:1200px;margin:0 auto;}
+ 
+.producto{position:relative;overflow:hidden;border-radius:16px;background:var(--card-bg);border:1px solid var(--borde);transition:transform .3s,box-shadow .3s;cursor:pointer;}
+.producto:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3);}
+ 
+/* BADGE CATEGORÍA */
+.badge-cat{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15);}
+ 
+/* BADGES STOCK */
+.badge-stock{position:absolute;top:10px;right:10px;z-index:2;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;display:none;}
+.badge-stock.bajo{display:block;background:rgba(255,165,0,.9);color:#000;}
+.badge-stock.agotado{display:block;background:rgba(255,60,60,.9);color:#fff;}
+ 
+/* ===== ETIQUETAS DE OFERTA ===== */
+.badge-etiqueta{
+  position:absolute;top:42px;left:10px;z-index:2;
+  font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 8px;border-radius:20px;
+}
+.badge-etiqueta.nuevo{background:#5b5fff;color:#fff;}
+.badge-etiqueta.oferta{background:var(--rojo);color:#fff;}
+.badge-etiqueta.top{background:var(--amarillo);color:#000;}
+ 
+/* FAV */
+.fav-btn{position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);cursor:pointer;font-size:15px;line-height:32px;text-align:center;transition:.3s;}
+.fav-btn:hover{transform:scale(1.2);}
+.fav-btn.activo{background:rgba(255,60,60,.8);border-color:transparent;}
+ 
+.producto img{width:100%;height:210px;object-fit:cover;transition:.5s;display:block;}
+.producto:hover img{transform:scale(1.08);}
+ 
+.prod-info{padding:14px;}
+.prod-info h3{font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.3;color:var(--texto);}
+.prod-info .precio-tag{font-size:18px;font-weight:900;color:var(--naranja);margin-bottom:4px;}
+.prod-info .stock-tag{font-size:11px;margin-bottom:10px;}
+.prod-info select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--borde2);background:var(--input-bg);color:var(--texto);font-size:13px;margin-bottom:8px;outline:none;font-family:'Montserrat',sans-serif;cursor:pointer;}
+.prod-info select option{background:var(--bg3);}
+.prod-info select:focus{border-color:var(--naranja);}
+.btn-add{width:100%;padding:10px;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;font-weight:700;font-size:13px;transition:.3s;letter-spacing:.5px;}
+.btn-add:hover{transform:scale(1.03);box-shadow:0 5px 15px rgba(255,100,0,.4);}
+.btn-add:disabled{background:var(--input-bg);color:var(--texto3);cursor:not-allowed;transform:none;box-shadow:none;}
+ 
+/* SIN RESULTADOS */
+.sin-resultados{text-align:center;padding:60px 20px;color:var(--texto3);grid-column:1/-1;}
+.sin-resultados .ico{font-size:48px;margin-bottom:16px;}
+ 
+/* ===== FAVORITOS ===== */
+#sec-favoritos{display:none;}
+#sec-favoritos h2{font-family:'Bebas Neue',cursive;font-size:32px;letter-spacing:2px;padding:20px 20px 0;max-width:1200px;margin:0 auto;color:var(--texto2);}
+ 
+/* ===== CARRITO ===== */
+.carrito-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;display:none;opacity:0;transition:opacity .3s;}
+.carrito-overlay.open{display:block;opacity:1;}
+.carrito{position:fixed;right:-340px;top:0;width:340px;height:100%;max-height:100vh;background:var(--bg2);padding:0;overflow:hidden;z-index:201;display:flex;flex-direction:column;border-left:1px solid var(--borde);transition:right .35s cubic-bezier(.4,0,.2,1),background .3s;}
+.carrito.open{right:0;}
+.carrito-header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 14px;border-bottom:1px solid var(--borde);}
+.carrito-header h3{font-size:16px;font-weight:700;color:var(--texto);}
+#btn-cerrar-carrito{background:none;border:none;color:var(--texto);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:.2s;}
+#btn-cerrar-carrito:hover{background:var(--input-bg);}
+.carrito-body{flex:1;overflow-y:auto;padding:14px 18px;}
+.carrito-body::-webkit-scrollbar{width:4px;}
+.carrito-body::-webkit-scrollbar-thumb{background:var(--borde2);border-radius:4px;}
+ 
+.item{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--borde);gap:8px;}
+.item-info{flex:1;}
+.item-info .item-nombre{font-size:13px;font-weight:600;margin-bottom:3px;line-height:1.3;color:var(--texto);}
+.item-info .item-talla{font-size:11px;color:var(--texto3);}
+.item-info .item-precio{font-size:13px;color:var(--naranja);font-weight:700;margin-top:2px;}
+.item-controles{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.item-controles button{width:26px;height:26px;border-radius:8px;border:none;background:var(--input-bg);color:var(--texto);font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;}
+.item-controles button:hover{background:rgba(255,123,0,.4);}
+.item-controles span{font-size:13px;font-weight:700;min-width:18px;text-align:center;color:var(--texto);}
+ 
+/* DESCUENTO EN CARRITO */
+.descuento-row{display:flex;justify-content:space-between;font-size:12px;color:var(--verde);margin-bottom:6px;font-weight:700;}
+ 
+.carrito-footer{padding:14px 18px;border-top:1px solid var(--borde);background:var(--bg2);}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.total-row .label{font-size:13px;color:var(--texto2);}
+.total-row .monto{font-size:22px;font-weight:900;color:var(--naranja);}
+.carrito-footer .btn-wsp{width:100%;padding:13px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;background:#25D366;color:#fff;margin-bottom:8px;transition:.3s;}
+.carrito-footer .btn-wsp:hover{background:#1ebe59;transform:scale(1.02);}
+.carrito-footer .btn-pagar{width:100%;padding:13px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;transition:.3s;}
+.carrito-footer .btn-pagar:hover{transform:scale(1.02);box-shadow:0 5px 20px rgba(255,100,0,.4);}
+.carrito-vacio{text-align:center;padding:40px 20px;color:var(--texto3);}
+.carrito-vacio .ico{font-size:40px;margin-bottom:12px;}
+ 
+/* ===== FAB ===== */
+#fab-carrito{position:fixed;bottom:24px;right:24px;z-index:199;width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,var(--naranja),var(--rojo));border:none;cursor:pointer;color:#fff;font-size:22px;box-shadow:0 6px 20px rgba(255,100,0,.5);transition:transform .3s;display:flex;align-items:center;justify-content:center;}
+#fab-carrito:hover{transform:scale(1.1);}
+#fab-badge{position:absolute;top:-2px;right:-2px;background:var(--verde);color:#000;font-size:10px;font-weight:900;width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+ 
+/* ===== LOGIN ===== */
+.login-wrap{position:fixed;left:0;top:0;z-index:300;}
+.login-toggle{background:rgba(0,0,0,.8);border:none;color:rgba(255,255,255,.5);padding:8px 14px;font-size:12px;cursor:pointer;border-bottom-right-radius:10px;transition:.2s;}
+.login-toggle:hover{color:#fff;}
+.login-panel{display:none;background:var(--bg3);border:1px solid var(--borde2);border-top:none;padding:14px;border-bottom-right-radius:12px;min-width:200px;}
+.login-panel.open{display:block;}
+.login-panel input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--borde2);background:var(--input-bg);color:var(--texto);font-size:13px;font-family:'Montserrat',sans-serif;outline:none;margin-bottom:8px;}
+.login-panel button{width:100%;padding:8px;border:none;border-radius:8px;background:linear-gradient(45deg,var(--naranja),var(--rojo));color:#fff;font-weight:700;font-size:13px;cursor:pointer;}
+#usuario{font-size:12px;color:var(--verde);margin-top:6px;}
+ 
+/* ===== MODAL PAGO / ESTADO ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:400;align-items:center;justify-content:center;display:none;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--bg3);border-radius:20px;padding:32px;text-align:center;max-width:400px;width:90%;border:1px solid var(--borde2);}
+.modal-box h2{font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:2px;margin-bottom:8px;color:var(--texto);}
+.modal-box p{font-size:13px;color:var(--texto2);margin-bottom:20px;}
+.modal-box img{border-radius:12px;border:2px solid var(--borde2);}
+.modal-box .btn-cerrar{margin-top:20px;padding:10px 24px;border:none;border-radius:20px;background:var(--input-bg);color:var(--texto);font-weight:700;cursor:pointer;transition:.2s;}
+.modal-box .btn-cerrar:hover{background:var(--borde2);}
+ 
+/* ===== ESTADO DEL PEDIDO ===== */
+.steps{display:flex;justify-content:space-between;margin:24px 0 8px;position:relative;}
+.steps::before{content:'';position:absolute;top:16px;left:10%;right:10%;height:3px;background:var(--borde2);z-index:0;}
+.steps-progress{position:absolute;top:16px;left:10%;height:3px;background:linear-gradient(90deg,var(--naranja),var(--rojo));z-index:1;transition:width 1s ease;}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:2;flex:1;}
+.step-ico{width:34px;height:34px;border-radius:50%;background:var(--bg3);border:2px solid var(--borde2);display:flex;align-items:center;justify-content:center;font-size:14px;transition:.4s;}
+.step.activo .step-ico{background:linear-gradient(45deg,var(--naranja),var(--rojo));border-color:transparent;box-shadow:0 0 12px rgba(255,100,0,.5);}
+.step-label{font-size:10px;color:var(--texto3);font-weight:600;text-align:center;}
+.step.activo .step-label{color:var(--naranja);}
+.estado-msg{font-size:12px;color:var(--texto2);margin-top:12px;padding:10px;background:var(--input-bg);border-radius:10px;line-height:1.6;}
+.estado-tiempo{font-size:11px;color:var(--texto3);margin-top:6px;}
+ 
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .hero h1{font-size:58px;}
+  .carrito{width:100%;right:-100%;}
+  .carrito.open{right:0;}
+}
+</style>
+</head>
+<body>
+ 
+<!-- TOAST -->
+<div id="toast"></div>
+ 
+<!-- BARRA DE OFERTA -->
+<div id="barra-oferta">
+  <span>🔥 OFERTA DEL DÍA: 2x1 en calzado infantil</span>
+  <span>⚡ ENVÍO GRATIS en compras mayores a S/200</span>
+  <span>🎁 Usa el código <strong>ALDA10</strong> y obtén 10% OFF</span>
+  <button id="cerrar-barra" onclick="document.getElementById('barra-oferta').style.display='none'">✕</button>
+</div>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">Colección 2025</div>
+    <h1>ZAPATERIA<br>ALDA'S</h1>
+    <div class="hero-info">
+      <span>📧 zapateriaaldas@gmail.com</span>
+      <span>📍 Huaraz, Áncash</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-hero primary" onclick="abrir('todos'); document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
+      <button class="btn-hero secondary" onclick="abrirMapa()">📍 Ver en Maps</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- BUSCADOR + BOTÓN TEMA -->
+<div class="buscador-wrap">
+  <div class="buscador-inner">
+    <input id="buscador" type="text" placeholder="🔍  Buscar zapatillas..." oninput="buscar(this.value)" onkeydown="if(event.key==='Enter')buscar(document.getElementById('buscador').value)">
+    <button id="btn-buscar" onclick="buscar(document.getElementById('buscador').value)">Buscar</button>
+    <button id="btn-limpiar" onclick="limpiarBusqueda()">✕ Limpiar</button>
+    <button id="btn-tema" onclick="toggleTema()" title="Cambiar tema">🌙</button>
+  </div>
+</div>
+ 
+<!-- MENU -->
+<div class="menu">
+  <button onclick="abrir('todos')" id="btn-todos">🔥 Todos</button>
+  <button onclick="abrir('varon')" id="btn-varon">👟 Varón</button>
+  <button onclick="abrir('mujer')" id="btn-mujer">👠 Mujer</button>
+  <button onclick="abrir('niño')" id="btn-niño">🧒 Niño</button>
+  <button onclick="abrir('niña')" id="btn-niña">👧 Niña</button>
+  <button onclick="abrirFavoritos()" id="btn-favoritos">❤️ Favoritos</button>
+</div>
+ 
+<!-- FAVORITOS -->
+<div id="sec-favoritos"><h2>MIS FAVORITOS</h2></div>
+ 
+<!-- CUPÓN -->
+<div class="cupon-wrap" id="cupon-wrap">
+  <div class="cupon-inner">
+    <span>🎟️ Cupón:</span>
+    <input id="input-cupon" placeholder="ALDA10" maxlength="10">
+    <button id="btn-cupon" onclick="aplicarCupon()">Aplicar</button>
+    <span id="cupon-msg"></span>
+  </div>
+</div>
+ 
+<!-- ORDENAR + CONTADOR -->
+<div id="ordenar-wrap" class="ordenar-wrap" style="display:none;">
+  <span id="contador"></span>
+  <select id="ordenar" onchange="reordenar()">
+    <option value="">Ordenar por...</option>
+    <option value="precio-asc">Precio: menor a mayor</option>
+    <option value="precio-desc">Precio: mayor a menor</option>
+    <option value="nombre">Nombre A-Z</option>
+    <option value="stock">Mayor stock</option>
+  </select>
+</div>
+ 
+<!-- PRODUCTOS -->
+<div id="productos" class="productos"></div>
+ 
+<!-- OVERLAY CARRITO -->
+<div class="carrito-overlay" id="overlay-carrito" onclick="cerrarCarrito()"></div>
+ 
+<!-- CARRITO LATERAL -->
+<div class="carrito" id="carrito-panel">
+  <div class="carrito-header">
+    <h3>🛒 Mi Carrito</h3>
+    <button id="btn-cerrar-carrito" onclick="cerrarCarrito()">✕</button>
+  </div>
+  <div class="carrito-body" id="carrito-body"></div>
+  <div class="carrito-footer">
+    <div id="descuento-row" class="descuento-row" style="display:none;">
+      <span>🎟️ Descuento aplicado</span>
+      <span id="descuento-monto"></span>
+    </div>
+    <div class="total-row">
+      <span class="label">Total a pagar</span>
+      <span class="monto">S/ <span id="total">0</span></span>
+    </div>
+    <button class="btn-wsp" onclick="whatsapp()">💬 Pedir por WhatsApp</button>
+    <button class="btn-pagar" onclick="pagar()">💳 Pagar con Yape</button>
+  </div>
+</div>
+ 
+<!-- FAB CARRITO -->
+<button id="fab-carrito" onclick="abrirCarrito()">
+  🛒
+  <span id="fab-badge"></span>
+</button>
+ 
+<!-- LOGIN -->
+<div class="login-wrap">
+  <button class="login-toggle" onclick="toggleLogin()">👤 Admin</button>
+  <div class="login-panel" id="login-panel">
+    <input id="user" placeholder="Usuario" type="text">
+    <button onclick="login()">Ingresar</button>
+    <p id="usuario"></p>
+  </div>
+</div>
+ 
+<!-- MODAL PAGO + ESTADO DEL PEDIDO -->
+<div class="modal-overlay" id="modal-pago">
+  <div class="modal-box">
+    <h2>💳 Pagar con Yape</h2>
+    <p>Escanea el QR y luego sigue el estado de tu pedido</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=YapePagoZapateria&color=ff7b00" width="180" height="180">
+ 
+    <!-- ESTADO DEL PEDIDO -->
+    <div style="margin-top:24px;text-align:left;">
+      <div style="font-size:12px;font-weight:700;color:var(--texto2);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Estado de tu pedido</div>
+      <div class="steps" id="steps-container">
+        <div class="steps-progress" id="steps-progress" style="width:0%"></div>
+        <div class="step activo" id="step-1">
+          <div class="step-ico">📋</div>
+          <div class="step-label">Recibido</div>
+        </div>
+        <div class="step" id="step-2">
+          <div class="step-ico">📦</div>
+          <div class="step-label">Preparando</div>
+        </div>
+        <div class="step" id="step-3">
+          <div class="step-ico">🚚</div>
+          <div class="step-label">En camino</div>
+        </div>
+        <div class="step" id="step-4">
+          <div class="step-ico">✅</div>
+          <div class="step-label">Entregado</div>
+        </div>
+      </div>
+      <div class="estado-msg" id="estado-msg">⏳ Procesando tu pago... en un momento confirmamos tu pedido.</div>
+      <div class="estado-tiempo" id="estado-tiempo"></div>
+    </div>
+ 
+    <button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+ 
+<script>
+/* ============================================================
+   DATA CON ETIQUETAS
+============================================================ */
+const data = {
+varon:[
+  {n:"Nike Air Max",p:120,s:5,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",cat:"varon",tag:"top"},
+  {n:"Adidas Ultraboost",p:130,s:4,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",cat:"varon",tag:"nuevo"},
+  {n:"Puma RS-X",p:110,s:3,img:"https://images.unsplash.com/photo-1584735175315-9d5df23be620",cat:"varon",tag:"oferta"},
+  {n:"Reebok Classic",p:115,s:2,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86",cat:"varon"},
+  {n:"Nike Zoom",p:140,s:6,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772",cat:"varon",tag:"nuevo"},
+  {n:"Jordan Retro",p:160,s:3,img:"https://images.unsplash.com/photo-1511556532299-8f662fc26c06",cat:"varon",tag:"top"},
+  {n:"Adidas NMD",p:150,s:5,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",cat:"varon"},
+  {n:"Nike Revolution",p:125,s:4,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77",cat:"varon",tag:"oferta"},
+  {n:"Puma Runner",p:135,s:3,img:"https://images.unsplash.com/photo-1585386959984-a41552231658",cat:"varon"},
+  {n:"New Balance 574",p:145,s:2,img:"https://images.unsplash.com/photo-1528701800489-20be3c3b5f7c",cat:"varon",tag:"nuevo"}
+],
+mujer:[
+  {n:"Nike Air Pink",p:110,s:5,img:"https://images.unsplash.com/photo-1528701800489-20be3c3b5f7c",cat:"mujer",tag:"top"},
+  {n:"Adidas Cloudfoam",p:120,s:4,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77",cat:"mujer",tag:"oferta"},
+  {n:"Puma Cali",p:105,s:3,img:"https://images.unsplash.com/photo-1519741497674-611481863552",cat:"mujer",tag:"nuevo"},
+  {n:"Reebok Lite",p:100,s:2,img:"https://images.unsplash.com/photo-1584735175315-9d5df23be620",cat:"mujer"},
+  {n:"Nike Downshifter",p:130,s:6,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",cat:"mujer"},
+  {n:"Adidas Superstar",p:135,s:3,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86",cat:"mujer",tag:"top"},
+  {n:"Puma Nova",p:115,s:5,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5",cat:"mujer",tag:"nuevo"},
+  {n:"Nike Court Vision",p:140,s:4,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772",cat:"mujer"},
+  {n:"Fila Disruptor",p:125,s:3,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",cat:"mujer",tag:"oferta"},
+  {n:"Converse Run Star",p:145,s:2,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",cat:"mujer"}
+],
+niño:[
+  {n:"Nike Kids Run",p:90,s:5,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",cat:"niño",tag:"top"},
+  {n:"Adidas Kids",p:85,s:4,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",cat:"niño"},
+  {n:"Puma Kids",p:80,s:3,img:"https://images.unsplash.com/photo-1519741497674-611481863552",cat:"niño",tag:"oferta"},
+  {n:"Reebok Kids",p:75,s:2,img:"https://images.unsplash.com/photo-1528701800489-20be3c3b5f7c",cat:"niño"},
+  {n:"Nike Flex Kids",p:95,s:6,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772",cat:"niño",tag:"nuevo"},
+  {n:"Adidas Lite Kids",p:88,s:3,img:"https://images.unsplash.com/photo-1584735175315-9d5df23be620",cat:"niño"},
+  {n:"Puma Sport Kids",p:92,s:5,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86",cat:"niño"},
+  {n:"Mini Runner",p:85,s:4,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5",cat:"niño"},
+  {n:"Urban Kids",p:98,s:3,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",cat:"niño"},
+  {n:"Street Kids",p:90,s:2,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77",cat:"niño"}
+],
+niña:[
+  {n:"Nike Girl Pink",p:85,s:5,img:"https://images.unsplash.com/photo-1528701800489-20be3c3b5f7c",cat:"niña",tag:"top"},
+  {n:"Adidas Girl",p:80,s:4,img:"https://images.unsplash.com/photo-1519741497674-611481863552",cat:"niña",tag:"nuevo"},
+  {n:"Puma Girl Style",p:78,s:3,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86",cat:"niña",tag:"oferta"},
+  {n:"Reebok Girl Fit",p:75,s:2,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",cat:"niña"},
+  {n:"Nike Spark Girl",p:90,s:6,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772",cat:"niña"},
+  {n:"Mini Cute",p:82,s:3,img:"https://images.unsplash.com/photo-1584735175315-9d5df23be620",cat:"niña",tag:"nuevo"},
+  {n:"Adidas Mini Pink",p:88,s:5,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5",cat:"niña"},
+  {n:"Urban Girl",p:85,s:4,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",cat:"niña"},
+  {n:"Pro Girl Run",p:95,s:3,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77",cat:"niña"},
+  {n:"Glow Pink",p:92,s:2,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",cat:"niña",tag:"top"}
+]
+};
+ 
+/* ============================================================
+   CUPONES VÁLIDOS
+============================================================ */
+const CUPONES = {
+  "ALDA10": {descuento:10, tipo:"porcentaje", label:"10% OFF"},
+  "HUARAZ5": {descuento:5, tipo:"porcentaje", label:"5% OFF"},
+  "PRIMERA": {descuento:20, tipo:"fijo", label:"S/20 OFF"}
+};
+ 
+/* ============================================================
+   ESTADO
+============================================================ */
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+let categoriaActual = "";
+let listaActual = [];
+let cuponActivo = null;
+let temaActual = localStorage.getItem("tema") || "oscuro";
+ 
+/* ============================================================
+   TEMA
+============================================================ */
+function aplicarTema(tema){
+  document.documentElement.setAttribute("data-tema", tema);
+  document.getElementById("btn-tema").textContent = tema === "oscuro" ? "🌙" : "☀️";
+  localStorage.setItem("tema", tema);
+}
+ 
+function toggleTema(){
+  temaActual = temaActual === "oscuro" ? "claro" : "oscuro";
+  aplicarTema(temaActual);
+  showToast(temaActual === "claro" ? "☀️ Modo claro activado" : "🌙 Modo oscuro activado");
+}
+ 
+/* ============================================================
+   HELPERS
+============================================================ */
+function getTodos(){return [...data.varon,...data.mujer,...data.niño,...data.niña];}
+ 
+function precio(base,t){
+  t=Number(t);
+  if(t>=20&&t<=30) return base-20;
+  if(t>=31&&t<=35) return base-10;
+  return base;
+}
+ 
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2500);
+}
+ 
+function marcarActivo(id){
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("activo"));
+  const btn=document.getElementById("btn-"+id);
+  if(btn) btn.classList.add("activo");
+}
+ 
+/* ============================================================
+   CUPÓN
+============================================================ */
+function aplicarCupon(){
+  const codigo = document.getElementById("input-cupon").value.trim().toUpperCase();
+  const msg = document.getElementById("cupon-msg");
+ 
+  if(!codigo){
+    msg.className="error";
+    msg.textContent="⚠ Ingresa un código";
+    return;
+  }
+ 
+  if(CUPONES[codigo]){
+    cuponActivo = {...CUPONES[codigo], codigo};
+    msg.className="ok";
+    msg.textContent=`✓ ${cuponActivo.label} aplicado`;
+    showToast("🎟️ Cupón "+codigo+" aplicado: "+cuponActivo.label);
+    renderCarrito();
+  } else {
+    cuponActivo = null;
+    msg.className="error";
+    msg.textContent="✕ Código inválido";
+    renderCarrito();
+  }
+}
+ 
+function calcularDescuento(subtotal){
+  if(!cuponActivo) return 0;
+  if(cuponActivo.tipo==="porcentaje") return Math.round(subtotal * cuponActivo.descuento / 100);
+  return Math.min(cuponActivo.descuento, subtotal);
+}
+ 
+/* ============================================================
+   ABRIR CATEGORÍA
+============================================================ */
+function abrir(tipo){
+  document.getElementById("sec-favoritos").style.display="none";
+  marcarActivo(tipo);
+  categoriaActual=tipo;
+  listaActual=tipo==="todos"?getTodos():data[tipo];
+  document.getElementById("ordenar-wrap").style.display="flex";
+  document.getElementById("cupon-wrap").style.display="block";
+  document.getElementById("ordenar").value="";
+  renderGrid(listaActual,tipo);
+  document.getElementById("productos").scrollIntoView({behavior:"smooth"});
+}
+ 
+/* ============================================================
+   RENDERIZAR GRID
+============================================================ */
+const TAG_CONFIG = {
+  nuevo:  {label:"NUEVO",   cls:"nuevo"},
+  oferta: {label:"OFERTA",  cls:"oferta"},
+  top:    {label:"⭐ TOP",   cls:"top"}
+};
+ 
+function renderGrid(lista,tipo){
+  const cont=document.getElementById("productos");
+  cont.style.display="block";
+ 
+  if(lista.length===0){
+    cont.innerHTML=`<div class='grid'><div class='sin-resultados'><div class='ico'>👟</div><p>No se encontraron productos</p></div></div>`;
+    document.getElementById("contador").textContent="";
+    return;
+  }
+ 
+  document.getElementById("contador").textContent=lista.length+" producto"+(lista.length!==1?"s":"")+" encontrado"+(lista.length!==1?"s":"");
+ 
+  let html="<div class='grid'>";
+  lista.forEach((p,i)=>{
+    const esFav=favoritos.includes(p.n);
+    const stockBajo=p.s>0&&p.s<=2;
+    const agotado=p.s<=0;
+    const precioBase=p.p;
+    const tagHTML = p.tag && TAG_CONFIG[p.tag]
+      ? `<span class="badge-etiqueta ${TAG_CONFIG[p.tag].cls}">${TAG_CONFIG[p.tag].label}</span>`
+      : "";
+ 
+    html+=`
+    <div class="producto">
+      <span class="badge-cat">${{varon:'Varón',mujer:'Mujer',niño:'Niño',niña:'Niña'}[p.cat]||p.cat}</span>
+      ${tagHTML}
+      ${agotado?`<span class="badge-stock agotado">Agotado</span>`
+       :stockBajo?`<span class="badge-stock bajo">¡Últimas!</span>`:''}
+      <button class="fav-btn ${esFav?'activo':''}" onclick="toggleFav('${p.n}',this)">❤️</button>
+      <img src="${p.img}" alt="${p.n}" loading="lazy">
+      <div class="prod-info">
+        <h3>${p.n}</h3>
+        <div class="precio-tag" id="precio-${tipo}-${i}">S/ ${precioBase}</div>
+        <div class="stock-tag" style="color:${agotado?'#ff3c3c':stockBajo?'orange':'#00ffae'}">
+          ${agotado?'Sin stock':stockBajo?'⚠ Stock: '+p.s:' Stock: '+p.s}
+        </div>
+        <select id="t-${tipo}-${i}" onchange="cambiarPrecio('${tipo}',${i},${precioBase})">
+          <option value="">Selecciona talla</option>
+          ${(p.cat==="niño"||p.cat==="niña")
+            ?Array.from({length:16},(_,k)=>`<option value="${20+k}">${20+k}</option>`).join("")
+            :Array.from({length:9},(_,k)=>`<option value="${35+k}">${35+k}</option>`).join("")}
+        </select>
+        <button class="btn-add" onclick="add('${tipo}',${i})" ${agotado?"disabled":""}>
+          ${agotado?"Agotado":"🛒 Agregar"}
+        </button>
+      </div>
+    </div>`;
+  });
+  html+="</div>";
+  cont.innerHTML=html;
+}
+ 
+/* ============================================================
+   PRECIO / ADD
+============================================================ */
+function cambiarPrecio(tipo,i,base){
+  const t=document.getElementById(`t-${tipo}-${i}`).value;
+  const el=document.getElementById(`precio-${tipo}-${i}`);
+  if(!t){el.textContent="S/ "+base;return;}
+  const desc=precio(base,Number(t));
+  if(desc<base){
+    el.innerHTML=`S/ ${desc} <span style="font-size:11px;text-decoration:line-through;color:rgba(128,128,128,.6)">S/${base}</span>`;
+  } else {
+    el.textContent="S/ "+desc;
+  }
+}
+ 
+function add(tipo,i){
+  const lista=tipo==="todos"?getTodos():(data[tipo]||[]);
+  const t=document.getElementById(`t-${tipo}-${i}`).value;
+  if(!t){showToast("⚠ Selecciona una talla");return;}
+  const p=lista[i];
+  if(p.s<=0){showToast("Sin stock");return;}
+  p.s--;
+  const final=precio(p.p,t);
+  const item=carrito.find(x=>x.n===p.n&&x.t===t);
+  if(item) item.c++;
+  else carrito.push({n:p.n,p:final,t,c:1});
+  guardar();
+  renderCarrito();
+  renderGrid(lista,tipo);
+  showToast("✓ "+p.n+" agregado");
+  actualizarBadge();
+}
+ 
+/* ============================================================
+   BUSCADOR
+============================================================ */
+function buscar(q){
+  q=q.trim().toLowerCase();
+  document.getElementById("btn-limpiar").style.display=q?"inline-block":"none";
+  marcarActivo("");
+  const todos=getTodos();
+  const resultados=q?todos.filter(p=>p.n.toLowerCase().includes(q)):todos;
+  listaActual=resultados;
+  categoriaActual="todos";
+  document.getElementById("ordenar-wrap").style.display="flex";
+  document.getElementById("cupon-wrap").style.display="block";
+  renderGrid(resultados,"todos");
+  document.getElementById("sec-favoritos").style.display="none";
+}
+ 
+function limpiarBusqueda(){
+  document.getElementById("buscador").value="";
+  document.getElementById("btn-limpiar").style.display="none";
+  abrir("todos");
+}
+ 
+/* ============================================================
+   ORDENAR
+============================================================ */
+function reordenar(){
+  const val=document.getElementById("ordenar").value;
+  let lista=[...listaActual];
+  if(val==="precio-asc") lista.sort((a,b)=>a.p-b.p);
+  else if(val==="precio-desc") lista.sort((a,b)=>b.p-a.p);
+  else if(val==="nombre") lista.sort((a,b)=>a.n.localeCompare(b.n));
+  else if(val==="stock") lista.sort((a,b)=>b.s-a.s);
+  renderGrid(lista,categoriaActual);
+}
+ 
+/* ============================================================
+   FAVORITOS
+============================================================ */
+function toggleFav(nombre,btn){
+  const idx=favoritos.indexOf(nombre);
+  if(idx===-1){favoritos.push(nombre);btn.classList.add("activo");showToast("❤️ Guardado en favoritos");}
+  else{favoritos.splice(idx,1);btn.classList.remove("activo");showToast("Eliminado de favoritos");}
+  localStorage.setItem("favoritos",JSON.stringify(favoritos));
+}
+ 
+function abrirFavoritos(){
+  marcarActivo("favoritos");
+  document.getElementById("sec-favoritos").style.display="block";
+  const todos=getTodos();
+  const favs=todos.filter(p=>favoritos.includes(p.n));
+  listaActual=favs;categoriaActual="todos";
+  document.getElementById("ordenar-wrap").style.display="flex";
+  document.getElementById("cupon-wrap").style.display="block";
+  renderGrid(favs,"todos");
+  document.getElementById("productos").scrollIntoView({behavior:"smooth"});
+}
+ 
+/* ============================================================
+   CARRITO
+============================================================ */
+function abrirCarrito(){
+  document.getElementById("carrito-panel").classList.add("open");
+  document.getElementById("overlay-carrito").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+ 
+function cerrarCarrito(){
+  document.getElementById("carrito-panel").classList.remove("open");
+  document.getElementById("overlay-carrito").classList.remove("open");
+  document.body.style.overflow="";
+}
+ 
+function cambiarCantidad(i,d){
+  carrito[i].c+=d;
+  if(carrito[i].c<=0) carrito.splice(i,1);
+  guardar();renderCarrito();actualizarBadge();
+}
+ 
+function guardar(){localStorage.setItem("carrito",JSON.stringify(carrito));}
+ 
+function renderCarrito(){
+  const body=document.getElementById("carrito-body");
+  let subtotal=0;
+ 
+  if(carrito.length===0){
+    body.innerHTML=`<div class="carrito-vacio"><div class="ico">🛒</div><p>Tu carrito está vacío</p></div>`;
+    document.getElementById("total").textContent="0";
+    document.getElementById("descuento-row").style.display="none";
+    return;
+  }
+ 
+  let html="";
+  carrito.forEach((p,i)=>{
+    subtotal+=p.p*p.c;
+    html+=`
+    <div class="item">
+      <div class="item-info">
+        <div class="item-nombre">${p.n}</div>
+        <div class="item-talla">Talla ${p.t}</div>
+        <div class="item-precio">S/ ${p.p}</div>
+      </div>
+      <div class="item-controles">
+        <button onclick="cambiarCantidad(${i},-1)">−</button>
+        <span>${p.c}</span>
+        <button onclick="cambiarCantidad(${i},1)">+</button>
+      </div>
+    </div>`;
+  });
+  body.innerHTML=html;
+ 
+  const desc=calcularDescuento(subtotal);
+  const total=subtotal-desc;
+ 
+  if(desc>0){
+    document.getElementById("descuento-row").style.display="flex";
+    document.getElementById("descuento-monto").textContent="-S/ "+desc;
+  } else {
+    document.getElementById("descuento-row").style.display="none";
+  }
+ 
+  document.getElementById("total").textContent=total;
+}
+ 
+function actualizarBadge(){
+  const badge=document.getElementById("fab-badge");
+  const total=carrito.reduce((s,p)=>s+p.c,0);
+  if(total>0){badge.textContent=total;badge.style.display="flex";}
+  else{badge.style.display="none";}
+}
+ 
+/* ============================================================
+   LOGIN
+============================================================ */
+function toggleLogin(){document.getElementById("login-panel").classList.toggle("open");}
+function login(){
+  const u=document.getElementById("user").value.trim();
+  if(!u) return;
+  localStorage.setItem("user",u);
+  document.getElementById("usuario").textContent="✓ Hola, "+u;
+}
+ 
+/* ============================================================
+   WHATSAPP
+============================================================ */
+function whatsapp(){
+  if(carrito.length===0){showToast("El carrito está vacío");return;}
+  let subtotal=carrito.reduce((s,p)=>s+p.p*p.c,0);
+  const desc=calcularDescuento(subtotal);
+  let msg="🛒 *Pedido - Zapatería Alda's*%0A%0A";
+  carrito.forEach(p=>{msg+=`• ${p.n} - Talla ${p.t} x${p.c} → S/ ${p.p*p.c}%0A`;});
+  if(desc>0) msg+=`%0A🎟️ Cupón ${cuponActivo.codigo}: -S/ ${desc}`;
+  msg+=`%0A%0A*Total: S/ ${subtotal-desc}*`;
+  window.open(`https://wa.me/51999999999?text=${msg}`);
+}
+ 
+/* ============================================================
+   MAPA
+============================================================ */
+function abrirMapa(){window.open("https://www.google.com/maps/search/?api=1&query=Huaraz");}
+ 
+/* ============================================================
+   PAGO + ESTADO DEL PEDIDO (animado)
+============================================================ */
+const ESTADOS = [
+  {step:1, progreso:"0%",   msg:"⏳ Procesando tu pago... en un momento confirmamos tu pedido.", tiempo:"Ahora"},
+  {step:2, progreso:"33%",  msg:"📦 ¡Pago confirmado! Estamos preparando tus zapatillas con mucho cuidado.", tiempo:"En ~5 minutos"},
+  {step:3, progreso:"66%",  msg:"🚚 Tu pedido está en camino. El repartidor llegará pronto a tu dirección.", tiempo:"En ~30 minutos"},
+  {step:4, progreso:"100%", msg:"✅ ¡Pedido entregado! Gracias por comprar en Zapatería Alda's. 🎉", tiempo:"Completado"}
+];
+ 
+let estadoActual = 0;
+let estadoTimer = null;
+ 
+function pagar(){
+  if(carrito.length===0){showToast("El carrito está vacío");return;}
+  cerrarCarrito();
+  estadoActual=0;
+  actualizarEstado(0);
+  document.getElementById("modal-pago").classList.add("open");
+ 
+  // Simula avance automático del estado
+  estadoTimer = setInterval(()=>{
+    estadoActual++;
+    if(estadoActual>=ESTADOS.length){clearInterval(estadoTimer);return;}
+    actualizarEstado(estadoActual);
+  }, 3000);
+}
+ 
+function actualizarEstado(idx){
+  const e=ESTADOS[idx];
+  document.getElementById("steps-progress").style.width=e.progreso;
+  document.getElementById("estado-msg").textContent=e.msg;
+  document.getElementById("estado-tiempo").textContent=e.tiempo;
+  for(let s=1;s<=4;s++){
+    const el=document.getElementById("step-"+s);
+    if(s<=e.step) el.classList.add("activo");
+    else el.classList.remove("activo");
+  }
+}
+ 
+function cerrarModal(){
+  document.getElementById("modal-pago").classList.remove("open");
+  if(estadoTimer) clearInterval(estadoTimer);
+}
+ 
+/* ============================================================
+   INIT
+============================================================ */
+aplicarTema(temaActual);
+const usuarioGuardado=localStorage.getItem("user");
+if(usuarioGuardado) document.getElementById("usuario").textContent="✓ Hola, "+usuarioGuardado;
+renderCarrito();
+actualizarBadge();
+abrir("todos");
+</script>
+</body>
+</html>
